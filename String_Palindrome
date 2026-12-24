@@ -1,0 +1,15 @@
+GFG: Palindrome String (Using Recursion)
+
+class Solution {
+    boolean fun(String s , int low,int high){
+        if(low==high || low>high){return true;}
+        if(s.charAt(low)!=s.charAt(high)){return false;}
+        return fun(s,low+1,high-1);
+    }
+    boolean isPalindrome(String s) {
+        // code here
+        int low=0;
+        int high=s.length()-1;
+        return fun(s,low,high);
+    }
+}
