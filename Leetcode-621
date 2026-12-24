@@ -1,0 +1,53 @@
+LEETCODE 621: Task Scheduler 
+
+class Pair{
+    int first;
+    char second;
+    Pair(int f , char s){
+        first=f;
+        second=s;
+    }
+}
+class Solution {
+    public int leastInterval(char[] tasks, int n) {
+        Map<Character , Integer> freq = new HashMap<>();
+        Map<Character , Integer> free = new HashMap<>();
+        for(char ch : tasks){
+            freq.put(ch,freq.getOrDefault(ch,0)+1);
+            free.put(ch,1);
+        }
+        PriorityQueue<Pair> pq = new PriorityQueue<>(
+            (a,b)->{
+                return b.first-a.first;
+            }
+        );
+        
+        for(Map.Entry<Character,Integer> entry : freq.entrySet()){
+            pq.add(new Pair(entry.getValue(),entry.getKey()));
+        }
+        int seat=1;
+        List<Pair> lounge = new ArrayList<>();
+        while(pq.size()>0){
+            while(pq.size()>0){
+                Pair p = pq.poll();
+                if(free.get(p.second)<=seat){
+                    if(p.first>1){
+                        p.first--;
+                        pq.add(p);
+                        free.put(p.second,seat+n+1);                       
+                    }
+                    break;
+                }
+                else{
+                    lounge.add(p);
+                }
+            }
+            for(Pair p : lounge){
+                pq.add(p);
+            }
+            lounge.clear();
+            seat++;           
+        }
+        return seat-1;
+    }
+}
