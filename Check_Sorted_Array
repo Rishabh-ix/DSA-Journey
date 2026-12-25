@@ -1,0 +1,15 @@
+GFG: Check Sorted Array (Using recursion)
+
+class Solution {
+    boolean fun(int [] arr , int idx){
+        if(idx==arr.length-1){
+            return true;
+        }
+        if(arr[idx]>arr[idx+1]){return false;}
+        return fun(arr,idx+1);
+    }
+    public boolean isSorted(int[] arr) {
+        // code here
+        return fun(arr,0);
+    }
+}

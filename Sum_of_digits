@@ -1,0 +1,14 @@
+GFG: Sum Of Digits
+
+class Solution {
+    int fun(int n){
+        if(n/10==0){
+            return n;
+        }
+        return n%10 + fun(n/10);
+    }
+    public int sumOfDigits(int n) {
+        // code here
+        return fun(n);
+    }
+}
