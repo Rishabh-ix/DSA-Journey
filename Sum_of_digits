@@ -1,4 +1,4 @@
-GFG: Sum Of Digits
+// GFG: Sum Of Digits
 
 class Solution {
     int fun(int n){

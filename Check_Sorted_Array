@@ -1,4 +1,4 @@
-GFG: Check Sorted Array (Using recursion)
+// GFG: Check Sorted Array (Using recursion)
 
 class Solution {
     boolean fun(int [] arr , int idx){

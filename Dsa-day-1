@@ -1,4 +1,4 @@
-# LEETCODE 23 : Merge k Sorted Lists
+// LEETCODE 23 : Merge k Sorted Lists
 
 class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
