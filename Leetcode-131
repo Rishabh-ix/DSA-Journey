@@ -1,0 +1,36 @@
+// LEETCODE 131:  Palindrome Partitioning
+
+class Solution {
+    boolean fun3(String str,int low,int high){
+        if(low==high || low>high){
+            return true;
+        }
+        if(str.charAt(low)!=str.charAt(high)){
+            return false;
+        }
+        return fun3(str,low+1,high-1);
+    }
+    void fun(String s,int idx,List<List<String>> res,List<String> diary){
+        if(idx==s.length()){
+            res.add(new ArrayList<>(diary));
+            return;
+        }
+        //check for all substring starting from idx.
+        for(int i=idx;i<s.length();i++){
+            String sub = s.substring(idx,i+1);
+            if(fun3(sub,0,sub.length()-1)){
+                diary.add(sub);
+        //when it gets a palindrome sub, it check for more from next index(i+1).
+                fun(s,i+1,res,diary);
+                diary.remove(diary.size()-1);
+            }
+        }
+        return;
+    }
+    public List<List<String>> partition(String s) {
+        List<List<String>> res = new ArrayList<>();
+        List<String> diary = new ArrayList<>();
+        fun(s,0,res,diary);
+        return res;
+    }
+}
