@@ -1,0 +1,46 @@
+// LEETCODE 102: Binary Tree Level Order Traversal
+
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public List<List<Integer>> levelOrder(TreeNode root) {
+        if(root==null){
+            return new ArrayList<>();
+        }
+        Queue<TreeNode> q = new LinkedList<>();
+        List<List<Integer>> res = new ArrayList<>();
+        List<Integer> tmp = new ArrayList<>();
+        q.add(root);
+        while(q.size()>0){
+            int level_size = q.size();
+            while(level_size>0){
+                level_size--;
+                TreeNode t = q.peek();
+                q.poll();
+                tmp.add(t.val);
+                if(t.left!=null){
+                    q.add(t.left);
+                }
+                if(t.right!=null){
+                    q.add(t.right);
+                }
+            }
+            res.add(new ArrayList<>(tmp));
+            tmp.clear();
+        }
+        return res;
+    }
+}
