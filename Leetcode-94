@@ -1,0 +1,34 @@
+// LEETCODE 94: Binary Tree Inorder Traversal
+
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    void fun(TreeNode node, List<Integer> res){
+        if(node==null)return;
+        // First go left
+        fun(node.left,res);
+        // when back from left, add node to res
+        res.add(node.val);
+        // Then go right
+        fun(node.right,res);
+        return;
+    }
+    public List<Integer> inorderTraversal(TreeNode root){
+        List<Integer> res = new ArrayList<>();
+        fun(root,res);
+        return res;
+    }
+}
