@@ -1,0 +1,31 @@
+// LEETCODE 235: Lowest Common Ancestor of a Binary Search
+
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode(int x) { val = x; }
+ * }
+ */
+
+class Solution {
+    void fun(TreeNode node, TreeNode p , TreeNode q, List<TreeNode> res){
+        if(p.val<node.val && q.val<node.val){
+            fun(node.left,p,q,res);
+        }
+        else if(p.val>node.val && q.val>node.val){
+            fun(node.right,p,q,res);
+        }
+        else{
+            res.add(node);
+        }
+        return;
+    }
+    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+        List<TreeNode> res = new ArrayList<>();
+        fun(root,p,q,res);
+        return res.get(0);
+    }
+}
