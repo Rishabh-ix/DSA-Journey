@@ -1,0 +1,70 @@
+// LEETCODE 653: Two Sum IV - Input is a BST
+
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    TreeNode getSmall(Stack<TreeNode> asc){
+        if(asc.empty())return null;
+        TreeNode t=asc.peek();
+        asc.pop();
+        TreeNode rightChild = t.right;
+        while(rightChild!=null){
+            asc.push(rightChild);
+            rightChild = rightChild.left;
+        }
+        return t;
+    }
+    TreeNode getBig(Stack<TreeNode> desc){
+        if(desc.empty())return null;
+        TreeNode t=desc.peek();
+        desc.pop();
+        TreeNode leftChild = t.left;
+        while(leftChild!=null){
+            desc.push(leftChild);
+            leftChild = leftChild.right;
+        }
+        return t;
+    }
+    public boolean findTarget(TreeNode root, int k) {
+        if(root==null)return false;
+        Stack<TreeNode> asc = new Stack<>();
+        Stack<TreeNode> desc = new Stack<>();
+        TreeNode t = root;
+        while(t!=null){
+            asc.push(t);
+            t=t.left;
+        }
+        t=root;
+        while(t!=null){
+            desc.push(t);
+            t=t.right;
+        }
+        TreeNode i =getSmall(asc);
+        TreeNode j=getBig(desc);
+        while(i!=null && j!=null && i!=j && i.val<=j.val){
+            if(i.val+j.val==k){\ds
+                return true;
+            }
+            else if(i.val+j.val<k){
+                i=getSmall(asc);
+            }
+            else{
+                j=getBig(desc);
+            }
+        }
+        return false;
+    }
+} 
