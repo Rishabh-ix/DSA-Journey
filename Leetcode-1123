@@ -1,0 +1,50 @@
+// LEETCODE 1123: Lowest Common Ancestor of Deepest Leaves
+
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    int depth(TreeNode node){
+        if(node==null){
+            return 0;
+        }
+        int left=depth(node.left);
+        int right=depth(node.right);
+        return 1+Math.max(left,right);
+    }
+    void fun(TreeNode node , List<TreeNode> res){
+        if(node==null){
+            return;
+        }
+        int left=depth(node.left);
+        int right=depth(node.right);
+        if(left==right){
+            res.clear();
+            res.add(node);
+        }
+        else if(left>right){
+            fun(node.left,res);
+        }
+        else{
+            fun(node.right,res);
+        }
+        return;
+    }
+    public TreeNode lcaDeepestLeaves(TreeNode root) {
+        List<TreeNode> res = new ArrayList<>();
+        fun(root,res);
+        return res.get(0);
+    }
+}
