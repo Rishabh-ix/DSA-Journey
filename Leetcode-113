@@ -1,0 +1,42 @@
+// LEETCODE 113: Path Sum II
+
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    void fun(TreeNode node,int sum,int targetSum,List<Integer> tmp,List<List<Integer>> res){
+        if(node==null)return;
+        sum+=node.val;
+        tmp.add(node.val);
+        if(node.left==null && node.right==null){
+            if(sum==targetSum){
+                res.add(new ArrayList<>(tmp));
+            }
+            tmp.remove(tmp.size()-1);
+            return;
+        }
+        fun(node.left,sum,targetSum,tmp,res);
+        fun(node.right,sum,targetSum,tmp,res);
+        tmp.remove(tmp.size()-1);
+        return;
+    }
+    public List<List<Integer>> pathSum(TreeNode root, int targetSum) {
+        int sum=0;
+        List<Integer> tmp = new ArrayList<>();
+        List<List<Integer>> res = new ArrayList<>();
+        fun(root,sum,targetSum,tmp,res);
+        return res;
+    }
+}
